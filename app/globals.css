@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* STEMHub design system */
+@theme {
+  --color-navy: #111e46;
+  --color-navy-light: #1c2b5e;
+  --color-cyan: #1ac7fb;
+  --color-cyan-dark: #0fa8d6;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer components {
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-700;
+  }
+  .input {
+    @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none
+      focus:border-cyan focus:ring-2 focus:ring-cyan/30 disabled:bg-slate-100;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-cyan px-4 py-2 text-sm font-semibold text-navy
+      shadow-sm transition hover:bg-cyan-dark disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm
+      font-medium text-slate-700 shadow-sm transition hover:bg-slate-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-medium
+      text-red-700 shadow-sm transition hover:bg-red-50 disabled:opacity-60;
+  }
+  .link {
+    @apply font-medium text-cyan-dark hover:underline;
+  }
+  .card-title {
+    @apply text-sm font-semibold tracking-wide text-navy uppercase;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_-8px_rgba(15,23,42,0.08)];
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600;
+  }
+  .tab {
+    @apply -mb-px border-b-2 border-transparent px-3 pb-2.5 text-sm font-medium text-slate-500 transition hover:text-navy;
+  }
+  .tab-active {
+    @apply border-cyan text-navy;
+  }
+  .table {
+    @apply min-w-full divide-y divide-slate-200 text-sm;
+  }
+  .table th {
+    @apply bg-slate-50 px-4 py-3 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase;
+  }
+  .table td {
+    @apply px-4 py-3 text-slate-700;
+  }
+  .table tbody tr {
+    @apply transition-colors hover:bg-slate-50/70;
+  }
+}
+
+@media print {
+  aside, header, .no-print { display: none !important; }
+  main { padding: 0 !important; }
+  .card { box-shadow: none !important; border-color: #e2e8f0 !important; }
+}
