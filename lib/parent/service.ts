@@ -21,7 +21,7 @@ export async function createParentLogin(user: CurrentUser, studentId: string, pa
   assertId(studentId, parentId);
   const link = await prisma.parentStudent.findFirst({
     where: { studentId, parentId, student: { organizationId: user.organizationId } },
-    include: { parent: { include: { user: true } }, student: true },
+    include: { parent: { include: { user: true } }, student: { include: { branch: { select: { branchName: true } } } } },
   });
   if (!link) throw new NotFoundError("This parent is not linked to the student");
   await assertBranchAccess(user, link.student.branchId, ADMISSION_MANAGERS);
@@ -35,7 +35,7 @@ export async function createParentLogin(user: CurrentUser, studentId: string, pa
       await ensureParentRole(tx, existing.id, link.student.branchId);
       await writeAudit(tx, { userId: user.id, branchId: link.student.branchId, entityType: "user", entityId: existing.id, action: "RESET_PASSWORD", newValues: { parentId } });
     });
-    return { email: existing.email, password, reset: true };
+    return { email: existing.email, password, reset: true, ...shareInfo(link) };
   }
 
   const { email } = parseOrThrow(loginSchema, input);
@@ -51,7 +51,12 @@ export async function createParentLogin(user: CurrentUser, studentId: string, pa
     await tx.parent.update({ where: { id: parentId }, data: { userId: u.id, email: link.parent.email ?? email } });
     await writeAudit(tx, { userId: user.id, branchId: link.student.branchId, entityType: "user", entityId: u.id, action: "CREATE", newValues: { role: "PARENT", parentId, email } });
   });
-  return { email, password, reset: false };
+  return { email, password, reset: false, ...shareInfo(link) };
+}
+
+/** Who the login details go to (for the WhatsApp share message). */
+function shareInfo(link: { parent: { parentName: string; phone: string }; student: { fullName: string; branch: { branchName: string } } }) {
+  return { parentName: link.parent.parentName, phone: link.parent.phone, studentName: link.student.fullName, branchName: link.student.branch.branchName };
 }
 
 async function ensureParentRole(tx: Prisma.TransactionClient, userId: string, branchId: string) {

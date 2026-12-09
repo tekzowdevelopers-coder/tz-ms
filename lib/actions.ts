@@ -9,6 +9,8 @@ export type FormState =
       fieldErrors?: Record<string, string[] | undefined>;
       /** Extra data for forms that need a confirmation step (duplicates, parent matches). */
       conflict?: unknown;
+      /** Extra result data for the form to display (e.g. share links). */
+      data?: unknown;
     }
   | undefined;
 

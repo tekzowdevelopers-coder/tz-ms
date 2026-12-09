@@ -4,7 +4,7 @@ import { createContext, useActionState, useContext, useEffect, useRef } from "re
 import { useFormStatus } from "react-dom";
 
 export type ClientFormState =
-  | { ok?: boolean; message?: string; error?: string; fieldErrors?: Record<string, string[] | undefined>; conflict?: unknown }
+  | { ok?: boolean; message?: string; error?: string; fieldErrors?: Record<string, string[] | undefined>; conflict?: unknown; data?: unknown }
   | undefined;
 
 type Action = (state: ClientFormState, formData: FormData) => Promise<ClientFormState>;

@@ -21,6 +21,17 @@ export function whatsappUrl(phone: string, message?: string) {
 }
 
 export const messages = {
+  parentPortalLogin: (p: { parentName: string; studentName: string; branchName: string; url: string; email: string; password: string; reset: boolean }) =>
+    [
+      `Hello ${p.parentName}, ${p.reset ? "here is a new temporary password for" : "your login for"} the Tekzow STEMHub parent portal (${p.studentName}, ${p.branchName}).`,
+      "",
+      `Website: ${p.url}`,
+      `Email: ${p.email}`,
+      `Temporary password: ${p.password}`,
+      "",
+      "When you sign in for the first time you will be asked to choose your own password. Please keep these details private.",
+      "— Tekzow STEMHub",
+    ].join("\n"),
   enquiryFollowUp: (parentName: string, studentName: string, branchName: string) =>
     `Hello ${parentName}, this is Tekzow STEMHub (${branchName}). Thank you for your enquiry about ${studentName}. ` +
     `We'd love to help you find the right STEM programme. When would be a good time to talk?`,

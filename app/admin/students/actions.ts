@@ -1,7 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { messages, whatsappUrl } from "@/lib/whatsapp";
 import { formToObject, runAction, type FormState } from "@/lib/actions";
 import { requireUser } from "@/lib/permissions";
 import { createStudent, linkParent, unlinkParent, updateParent, updateParentLink, updateStudent } from "@/lib/students/service";
@@ -54,9 +56,14 @@ export async function parentLoginAction(studentId: string, parentId: string, _s:
   const { createParentLogin } = await import("@/lib/parent/service");
   const state = await runAction(async () => {
     const r = await createParentLogin(user, studentId, parentId, formToObject(fd));
+    const h = await headers();
+    const origin = process.env.NEXT_PUBLIC_APP_URL || `${h.get("x-forwarded-proto") ?? "https"}://${h.get("host")}`;
+    const url = `${origin.replace(/\/$/, "")}/login`;
+    const text = messages.parentPortalLogin({ ...r, email: r.email ?? "", url });
     return {
       ok: true,
-      message: `${r.reset ? "New temporary password" : `Portal login created for ${r.email}. Temporary password`}: ${r.password} — share it privately; they must change it at first sign-in.`,
+      message: r.reset ? "New temporary password issued. Their old password and sessions no longer work." : `Portal login created for ${r.email}.`,
+      data: { email: r.email, password: r.password, parentName: r.parentName, url, text, whatsapp: whatsappUrl(r.phone, text) },
     };
   });
   revalidatePath(`/admin/students/${studentId}`);

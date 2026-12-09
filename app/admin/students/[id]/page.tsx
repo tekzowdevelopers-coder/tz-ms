@@ -11,6 +11,7 @@ import { formatInr, toPaise } from "@/lib/money";
 import { firstParam, UUID_RE } from "@/components/shared/no-access";
 import { PageHeader } from "@/components/shared/portal-shell";
 import { WhatsAppButton } from "@/components/shared/whatsapp-button";
+import { ParentLoginForm } from "@/components/admissions/parent-login-form";
 import { formatDate, toDateInput } from "@/lib/dates";
 import { AppError } from "@/lib/errors";
 import { RELATIONSHIPS, STUDENT_STATUS_LABELS } from "@/lib/leads/constants";
@@ -130,15 +131,7 @@ export default async function StudentPage({ params, searchParams }: PageProps<"/
                         <SubmitButton variant="secondary">Save contact details</SubmitButton>
                       </ActionForm>
                     </div>
-                    <ActionForm action={parentLoginAction.bind(null, id, parent.id)} className="mt-4 rounded-lg bg-slate-50 p-3">
-                      <p className="mb-2 text-sm font-medium text-navy">Parent portal login</p>
-                      {parent.userId ? (
-                        <p className="mb-2 text-xs text-slate-500">They already have a login. Issue a new temporary password if they forgot it.</p>
-                      ) : (
-                        <Field label="Email for sign-in" name="email"><input name="email" type="email" required defaultValue={parent.email ?? ""} className="input" /></Field>
-                      )}
-                      <div className="mt-2"><SubmitButton variant="secondary" pendingText="Working…">{parent.userId ? "Reset portal password" : "Create portal login"}</SubmitButton></div>
-                    </ActionForm>
+                    <ParentLoginForm action={parentLoginAction.bind(null, id, parent.id)} hasLogin={!!parent.userId} defaultEmail={parent.email ?? ""} />
                     {student.parents.length > 1 && (
                       <ActionForm action={unlinkParentAction.bind(null, id, parent.id)} className="mt-3">
                         <SubmitButton variant="danger" pendingText="Removing…">Remove from this student</SubmitButton>
