@@ -17,7 +17,7 @@ import { requirePortal } from "@/lib/permissions";
 import { billingMessages } from "@/lib/whatsapp";
 import { recordPaymentAction, refundAction, rescheduleAction, statusAction, waiveAction } from "../actions";
 
-export const metadata = { title: "Enrolment · STEMHub" };
+export const metadata = { title: "Enrolment · StemHub" };
 
 export default async function EnrolmentPage({ params, searchParams }: PageProps<"/admin/enrolments/[id]">) {
   const user = await requirePortal("admin");

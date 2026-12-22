@@ -7,7 +7,7 @@ import { listBatches } from "@/lib/academics/service";
 import { branchOptions, courseOptions } from "@/lib/options";
 import { canAccessAny, requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "Batches · STEMHub" };
+export const metadata = { title: "Batches · StemHub" };
 
 export default async function BatchesPage({ searchParams }: PageProps<"/admin/batches">) {
   const user = await requirePortal("admin");

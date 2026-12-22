@@ -6,7 +6,7 @@ import { AppError } from "@/lib/errors";
 import { courseOptions, gradeGroupOptions, instructorRowOptions } from "@/lib/options";
 import { requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "Batch · STEMHub" };
+export const metadata = { title: "Batch · StemHub" };
 
 export default async function BatchPage({ params }: PageProps<"/admin/batches/[id]">) {
   const user = await requirePortal("admin");

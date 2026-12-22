@@ -10,7 +10,7 @@ import { requirePortal } from "@/lib/permissions";
 import { findParentMatches, findStudentMatches } from "@/lib/students/service";
 import { convertLeadAction } from "../../actions";
 
-export const metadata = { title: "Convert enquiry · STEMHub" };
+export const metadata = { title: "Convert enquiry · StemHub" };
 
 export default async function ConvertEnquiryPage({ params }: PageProps<"/admin/enquiries/[id]/convert">) {
   const user = await requirePortal("admin");

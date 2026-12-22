@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/shared/portal-shell";
 import { listBranches } from "@/lib/branches/service";
 import { requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "Branches · STEMHub" };
+export const metadata = { title: "Branches · StemHub" };
 
 export default async function BranchesPage() {
   const user = await requirePortal("admin");
@@ -14,7 +14,7 @@ export default async function BranchesPage() {
     <>
       <PageHeader
         title="Branches"
-        description={user.isSuperAdmin ? "All STEMHub branches" : "Branches you are assigned to"}
+        description={user.isSuperAdmin ? "All StemHub branches" : "Branches you are assigned to"}
         actions={
           user.isSuperAdmin && (
             <Link href="/admin/branches/new" className="btn-primary">

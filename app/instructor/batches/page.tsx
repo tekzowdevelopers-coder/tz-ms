@@ -4,7 +4,7 @@ import { EmptyState } from "@/components/ui/stat-card";
 import { listBatches } from "@/lib/academics/service";
 import { requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "My batches · STEMHub" };
+export const metadata = { title: "My batches · StemHub" };
 
 export default async function InstructorBatchesPage() {
   const user = await requirePortal("instructor");

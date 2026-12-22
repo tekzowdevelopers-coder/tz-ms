@@ -5,7 +5,7 @@ import { formatDate } from "@/lib/dates";
 import { myTimetable } from "@/lib/parent/service";
 import { requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "Timetable · STEMHub" };
+export const metadata = { title: "Timetable · StemHub" };
 
 export default async function ParentTimetablePage() {
   const user = await requirePortal("parent");

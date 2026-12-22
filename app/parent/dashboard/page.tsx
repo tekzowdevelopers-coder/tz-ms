@@ -8,7 +8,7 @@ import { formatInr } from "@/lib/money";
 import { myChildren, myFees, parentOf } from "@/lib/parent/service";
 import { requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "Home · STEMHub" };
+export const metadata = { title: "Home · StemHub" };
 
 export default async function ParentDashboard() {
   const user = await requirePortal("parent");
@@ -20,7 +20,7 @@ export default async function ParentDashboard() {
 
   return (
     <>
-      <PageHeader eyebrow="Parent portal" title={`Hello, ${(parent?.parentName ?? user.fullName).split(" ")[0]}`} description="Your children's learning at Tekzow STEMHub" />
+      <PageHeader eyebrow="Parent portal" title={`Hello, ${(parent?.parentName ?? user.fullName).split(" ")[0]}`} description="Your children's learning at Tekzow StemHub" />
 
       {children.length === 0 && (
         <div className="card"><EmptyState icon="children" title="No children linked yet">Please contact your branch office to link your child to this login.</EmptyState></div>

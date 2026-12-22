@@ -11,7 +11,7 @@ import { leadStats, listLeads, type LeadView } from "@/lib/leads/service";
 import { branchOptions } from "@/lib/options";
 import { ADMISSION_MANAGERS, canAccessAny, requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "Enquiries · STEMHub" };
+export const metadata = { title: "Enquiries · StemHub" };
 
 const VIEWS: { id: LeadView; label: string }[] = [
   { id: "open", label: "Open" },

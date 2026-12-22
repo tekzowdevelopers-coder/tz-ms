@@ -10,7 +10,7 @@ import { branchOptions } from "@/lib/options";
 import { ADMISSION_MANAGERS, STUDENT_VIEWERS, canAccessAny, requirePortal } from "@/lib/permissions";
 import { listStudents } from "@/lib/students/service";
 
-export const metadata = { title: "Students · STEMHub" };
+export const metadata = { title: "Students · StemHub" };
 
 export default async function StudentsPage({ searchParams }: PageProps<"/admin/students">) {
   const user = await requirePortal("admin");

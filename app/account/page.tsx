@@ -10,15 +10,14 @@ import { getCurrentUser, homePathFor } from "@/lib/permissions";
 import { ROLE_LABELS } from "@/lib/staff/service";
 import { PasswordForm } from "./password-form";
 
-export const metadata = { title: "Account · STEMHub" };
+export const metadata = { title: "Account · StemHub" };
 
 export default function AccountPage({ searchParams }: PageProps<"/account">) {
   return (
     <main className="min-h-screen bg-slate-50">
       <header className="bg-navy">
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-4 text-white">
-          <Logo small />
-          <span className="font-semibold">Tekzow STEMHub</span>
+          <Logo onDark height={36} />
         </div>
       </header>
       <div className="mx-auto max-w-3xl px-4 py-8">

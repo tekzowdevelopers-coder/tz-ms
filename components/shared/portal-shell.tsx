@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { InstallAppButton } from "@/components/shared/pwa";
 import { Suspense } from "react";
 import { LogOut } from "lucide-react";
 import { logout } from "@/lib/auth/actions";
@@ -27,10 +29,9 @@ export function PortalShell({
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-navy text-slate-200 lg:flex">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-cyan/10 to-transparent" />
         <Link href="/" className="relative flex items-center gap-3 px-5 py-5">
-          <Logo />
-          <span>
-            <span className="block text-sm font-semibold tracking-tight text-white">Tekzow STEMHub</span>
-            <span className="block text-xs text-cyan/80">{title}</span>
+          <span className="flex flex-col gap-2">
+            <Logo onDark height={44} priority />
+            <span className="block text-xs font-medium tracking-wide text-cyan/80 uppercase">{title}</span>
           </span>
         </Link>
         <Suspense fallback={<div className="flex-1" />}>{nav}</Suspense>
@@ -49,11 +50,11 @@ export function PortalShell({
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-slate-200/80 bg-white/80 px-4 backdrop-blur md:px-8">
           <Link href="/" className="flex items-center gap-2 lg:hidden">
-            <Logo small />
-            <span className="text-sm font-semibold text-navy">STEMHub</span>
+            <Logo height={30} />
           </Link>
           <div className="hidden text-sm text-slate-400 lg:block">{title}</div>
           <div className="flex items-center gap-2">
+            <InstallAppButton />
             {topRight && <Suspense fallback={null}>{topRight}</Suspense>}
             <form action={logout} className="lg:hidden">
               <button aria-label="Sign out" className="rounded-md p-2 text-slate-500 hover:bg-slate-100"><LogOut size={17} /></button>
@@ -78,13 +79,37 @@ function mobileNav(nav: React.ReactNode) {
   return <div className="[&_nav]:flex [&_nav]:gap-1 [&_nav]:space-y-0 [&_nav]:overflow-x-auto [&_nav]:px-2 [&_nav]:py-2 [&_nav_div]:shrink-0 [&_nav_p]:hidden [&_nav_a]:whitespace-nowrap [&_nav_a]:py-1.5 [&_nav_svg]:hidden">{nav}</div>;
 }
 
-export function Logo({ small }: { small?: boolean }) {
+/** Tekzow StemHub wordmark. `onDark` swaps the navy parts to white for navy backgrounds. */
+export function Logo({ height = 40, onDark = false, priority = false }: { height?: number; onDark?: boolean; priority?: boolean }) {
   return (
-    <span className={`relative flex items-center justify-center rounded-xl bg-gradient-to-br from-cyan to-cyan-dark font-bold text-navy shadow-lg shadow-cyan/20 ${small ? "h-7 w-7 text-sm" : "h-10 w-10 text-lg"}`}>
-      T
-    </span>
+    <Image
+      src={onDark ? "/brand/logo-white.png" : "/brand/logo.png"}
+      alt="Tekzow StemHub"
+      width={Math.round(height * LOGO_RATIO)}
+      height={height}
+      priority={priority}
+      className="block h-auto w-auto select-none"
+      style={{ height }}
+    />
   );
 }
+
+/** Robot mark on its own, for tight spaces. */
+export function LogoMark({ size = 32, onDark = false }: { size?: number; onDark?: boolean }) {
+  return (
+    <Image
+      src={onDark ? "/brand/mark-white.png" : "/brand/mark.png"}
+      alt="Tekzow StemHub"
+      width={Math.round(size * MARK_RATIO)}
+      height={size}
+      className="block h-auto w-auto select-none"
+      style={{ height: size }}
+    />
+  );
+}
+
+const LOGO_RATIO = 915 / 278;
+const MARK_RATIO = 330 / 278;
 
 export function RoleNav({ items }: { items: NavItem[] }) {
   return <NavLinks items={items} />;

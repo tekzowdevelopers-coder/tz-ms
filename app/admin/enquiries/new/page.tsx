@@ -5,7 +5,7 @@ import { branchOptions, courseOptions, gradeGroupOptions, staffOptions } from "@
 import { ADMISSION_MANAGERS, requirePortal } from "@/lib/permissions";
 import { createLeadAction } from "../actions";
 
-export const metadata = { title: "New enquiry · STEMHub" };
+export const metadata = { title: "New enquiry · StemHub" };
 
 export default async function NewEnquiryPage() {
   const user = await requirePortal("admin");

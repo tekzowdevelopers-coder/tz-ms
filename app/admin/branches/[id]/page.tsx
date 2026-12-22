@@ -4,7 +4,7 @@ import { prisma } from "@/lib/database/prisma";
 import { AuthorizationError, assertBranchAccess, requirePortal } from "@/lib/permissions";
 import { BranchForm } from "../branch-form";
 
-export const metadata = { title: "Edit branch · STEMHub" };
+export const metadata = { title: "Edit branch · StemHub" };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

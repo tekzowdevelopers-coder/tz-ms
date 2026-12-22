@@ -87,7 +87,7 @@ export async function renderReceiptPdf(r: Receipt): Promise<Uint8Array> {
   }
 
   y -= 40;
-  text(page, `Received by ${p.receiver?.fullName ?? "STEMHub staff"} on ${formatDateTime(p.paymentDate)}.`, M, y, { size: 9, color: GREY });
+  text(page, `Received by ${p.receiver?.fullName ?? "StemHub staff"} on ${formatDateTime(p.paymentDate)}.`, M, y, { size: 9, color: GREY });
   if (p.status === "REFUNDED") {
     y -= 16;
     text(page, "This payment has been fully refunded.", M, y, { size: 9, f: bold, color: rgb(0.75, 0.2, 0.2) });

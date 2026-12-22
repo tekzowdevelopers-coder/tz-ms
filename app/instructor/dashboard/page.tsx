@@ -7,7 +7,7 @@ import { instructorOf, listBatches, sessionsBetween, unmarkedSessions } from "@/
 import { formatDate, todayIst } from "@/lib/dates";
 import { requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "Today · STEMHub" };
+export const metadata = { title: "Today · StemHub" };
 
 export default async function InstructorDashboard() {
   const user = await requirePortal("instructor");

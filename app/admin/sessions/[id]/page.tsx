@@ -5,7 +5,7 @@ import { getSession } from "@/lib/academics/service";
 import { AppError } from "@/lib/errors";
 import { requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "Class · STEMHub" };
+export const metadata = { title: "Class · StemHub" };
 
 export default async function AdminSessionPage({ params }: PageProps<"/admin/sessions/[id]">) {
   const user = await requirePortal("admin");

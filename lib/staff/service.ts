@@ -59,7 +59,7 @@ export async function listStaff(user: CurrentUser, f: { branchId?: string; q?: s
     select: {
       id: true, fullName: true, email: true, phone: true, isActive: true, lastLoginAt: true, lockedUntil: true, mustChangePassword: true,
       branchRoles: { where: { role: { not: "PARENT" } }, include: { branch: { select: { id: true, branchName: true, branchCode: true } } }, orderBy: { createdAt: "asc" } },
-      instructor: { select: { employeeCode: true, branchId: true, isActive: true } },
+      instructor: { select: { id: true, employeeCode: true, branchId: true, isActive: true } },
     },
   });
 }

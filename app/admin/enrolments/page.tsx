@@ -12,7 +12,7 @@ import { formatInr, toPaise } from "@/lib/money";
 import { branchOptions } from "@/lib/options";
 import { canAccessAny, requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "Enrolments · STEMHub" };
+export const metadata = { title: "Enrolments · StemHub" };
 
 export default async function EnrolmentsPage({ searchParams }: PageProps<"/admin/enrolments">) {
   const user = await requirePortal("admin");

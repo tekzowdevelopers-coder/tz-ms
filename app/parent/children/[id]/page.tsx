@@ -9,7 +9,7 @@ import { AppError } from "@/lib/errors";
 import { myChild } from "@/lib/parent/service";
 import { requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "Child · STEMHub" };
+export const metadata = { title: "Child · StemHub" };
 
 const BADGE: Record<string, string> = {
   PRESENT: "bg-emerald-50 text-emerald-700",

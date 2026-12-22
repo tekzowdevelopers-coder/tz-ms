@@ -8,7 +8,7 @@ import { formatDateTime, parseIstDateTime } from "@/lib/dates";
 import { branchOptions } from "@/lib/options";
 import { canAccessAny, requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "Audit log · STEMHub" };
+export const metadata = { title: "Audit log · StemHub" };
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const label = (s: string) => s.replace(/_/g, " ").toLowerCase().replace(/^\w/, (c) => c.toUpperCase());

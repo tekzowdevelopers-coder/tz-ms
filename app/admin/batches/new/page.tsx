@@ -7,7 +7,7 @@ import { branchOptions, courseOptions, gradeGroupOptions, instructorRowOptions }
 import { canAccessAny, requirePortal } from "@/lib/permissions";
 import { createBatchAction } from "../actions";
 
-export const metadata = { title: "New batch · STEMHub" };
+export const metadata = { title: "New batch · StemHub" };
 
 export default async function NewBatchPage() {
   const user = await requirePortal("admin");

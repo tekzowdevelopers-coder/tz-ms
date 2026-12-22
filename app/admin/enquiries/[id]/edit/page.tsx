@@ -9,7 +9,7 @@ import { branchOptions, courseOptions, gradeGroupOptions, staffOptions } from "@
 import { ADMISSION_MANAGERS, requirePortal } from "@/lib/permissions";
 import { updateLeadAction } from "../../actions";
 
-export const metadata = { title: "Edit enquiry · STEMHub" };
+export const metadata = { title: "Edit enquiry · StemHub" };
 
 export default async function EditEnquiryPage({ params }: PageProps<"/admin/enquiries/[id]/edit">) {
   const user = await requirePortal("admin");

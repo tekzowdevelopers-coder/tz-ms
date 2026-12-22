@@ -5,7 +5,7 @@ import { Logo } from "@/components/shared/portal-shell";
 import { getCurrentUser, homePathFor } from "@/lib/permissions";
 import { LoginForm } from "./login-form";
 
-export const metadata = { title: "Sign in · Tekzow STEMHub" };
+export const metadata = { title: "Sign in · Tekzow StemHub" };
 
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
@@ -13,13 +13,12 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
       <section className="relative hidden overflow-hidden bg-navy p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-cyan/20 blur-3xl" />
         <div className="absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-cyan/10 blur-3xl" />
-        <div className="relative flex items-center gap-3">
-          <Logo />
-          <span className="text-lg font-semibold">Tekzow STEMHub</span>
+        <div className="relative">
+          <Logo onDark height={64} priority />
         </div>
         <div className="relative max-w-md">
           <h2 className="text-4xl leading-tight font-semibold tracking-tight">
-            Every learner&apos;s journey, <span className="text-cyan">from enquiry to graduation.</span>
+            Every learner&apos;s journey, <span className="text-brand-gradient">from enquiry to graduation.</span>
           </h2>
           <ul className="mt-10 space-y-5 text-slate-300">
             {[
@@ -39,9 +38,9 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
 
       <section className="flex items-center justify-center bg-slate-50 px-4 py-12">
         <div className="w-full max-w-sm">
-          <div className="mb-8 lg:hidden"><Logo /></div>
+          <div className="mb-8 lg:hidden"><Logo height={52} priority /></div>
           <h1 className="text-2xl font-semibold tracking-tight text-navy">Welcome back</h1>
-          <p className="mt-1 mb-8 text-sm text-slate-500">Sign in to the STEMHub management platform</p>
+          <p className="mt-1 mb-8 text-sm text-slate-500">Sign in to the Tekzow StemHub management platform</p>
           <div className="card p-6">
             <Suspense fallback={<div className="h-52" />}>
               <LoginGate searchParams={searchParams} />

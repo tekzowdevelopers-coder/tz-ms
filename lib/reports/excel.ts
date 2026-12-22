@@ -6,7 +6,7 @@ export type Column = { header: string; key: string; width?: number; money?: bool
 /** Builds a styled workbook: one sheet per entry, navy header row, ₹ number format for money columns. */
 export async function workbook(sheets: { name: string; columns: Column[]; rows: Record<string, unknown>[]; title?: string }[]) {
   const wb = new ExcelJS.Workbook();
-  wb.creator = "Tekzow STEMHub";
+  wb.creator = "Tekzow StemHub";
   wb.created = new Date();
   for (const s of sheets) {
     const ws = wb.addWorksheet(s.name.slice(0, 31), { views: [{ state: "frozen", ySplit: s.title ? 2 : 1 }] });

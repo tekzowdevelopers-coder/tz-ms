@@ -7,7 +7,7 @@ import { formatInr, toPaise } from "@/lib/money";
 import { myFees } from "@/lib/parent/service";
 import { requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "Fees & receipts · STEMHub" };
+export const metadata = { title: "Fees & receipts · StemHub" };
 
 export default async function ParentFeesPage() {
   const user = await requirePortal("parent");

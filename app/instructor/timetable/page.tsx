@@ -5,7 +5,7 @@ import { sessionsBetween } from "@/lib/academics/service";
 import { todayIst } from "@/lib/dates";
 import { requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "Timetable · STEMHub" };
+export const metadata = { title: "Timetable · StemHub" };
 
 export default async function InstructorTimetablePage({ searchParams }: PageProps<"/instructor/timetable">) {
   const user = await requirePortal("instructor");

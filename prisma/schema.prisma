@@ -143,20 +143,21 @@ model Branch {
   isActive       Boolean  @default(true) @map("is_active")
   createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
-  organization  Organization     @relation(fields: [organizationId], references: [id])
-  userRoles     UserBranchRole[]
-  students      Student[]
-  leads         Lead[]
-  demoSessions  DemoSession[]
-  coursePrices  CoursePrice[]
-  enrolments    Enrolment[]
-  payments      Payment[]
-  instructors   Instructor[]
-  batches       Batch[]
-  classSessions ClassSession[]
-  expenses      Expense[]
-  notifications Notification[]
-  auditLogs     AuditLog[]
+  organization      Organization       @relation(fields: [organizationId], references: [id])
+  userRoles         UserBranchRole[]
+  students          Student[]
+  leads             Lead[]
+  demoSessions      DemoSession[]
+  coursePrices      CoursePrice[]
+  enrolments        Enrolment[]
+  payments          Payment[]
+  instructors       Instructor[]
+  batches           Batch[]
+  classSessions     ClassSession[]
+  expenses          Expense[]
+  notifications     Notification[]
+  auditLogs         AuditLog[]
+  instructorRemarks InstructorRemark[]
 
   @@unique([organizationId, branchCode])
   @@unique([id, organizationId])
@@ -199,6 +200,7 @@ model User {
   notifications     Notification[]
   auditLogs         AuditLog[]
   refundsMade       PaymentRefund[]
+  instructorRemarks InstructorRemark[]  @relation("InstructorRemarkAuthor")
 
   @@map("users")
 }
@@ -583,13 +585,32 @@ model Instructor {
   joiningDate  DateTime? @map("joining_date") @db.Date
   isActive     Boolean   @default(true) @map("is_active")
 
-  user          User           @relation(fields: [userId], references: [id])
-  branch        Branch         @relation(fields: [branchId], references: [id])
+  user          User               @relation(fields: [userId], references: [id])
+  branch        Branch             @relation(fields: [branchId], references: [id])
   batches       Batch[]
   classSessions ClassSession[]
+  remarks       InstructorRemark[]
 
   @@unique([branchId, employeeCode])
   @@map("instructors")
+}
+
+/// Admin-only notes about a trainer. Never exposed to the instructor or parent portals.
+model InstructorRemark {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  instructorId String   @map("instructor_id") @db.Uuid
+  branchId     String   @map("branch_id") @db.Uuid
+  authorId     String   @map("author_id") @db.Uuid
+  category     String   @default("GENERAL") @db.VarChar(20)
+  remark       String
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  instructor Instructor @relation(fields: [instructorId], references: [id], onDelete: Cascade)
+  branch     Branch     @relation(fields: [branchId], references: [id])
+  author     User       @relation("InstructorRemarkAuthor", fields: [authorId], references: [id])
+
+  @@index([instructorId, createdAt])
+  @@map("instructor_remarks")
 }
 
 model Batch {

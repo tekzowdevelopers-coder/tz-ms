@@ -11,7 +11,7 @@ import { branchOptions, gradeGroupOptions } from "@/lib/options";
 import { canAccessAny, requirePortal } from "@/lib/permissions";
 import { createPackageAction, retirePriceAction, setPriceAction, updateCourseAction, updatePackageAction } from "../actions";
 
-export const metadata = { title: "Course · STEMHub" };
+export const metadata = { title: "Course · StemHub" };
 
 export default async function CoursePage({ params }: PageProps<"/admin/courses/[id]">) {
   const user = await requirePortal("admin");

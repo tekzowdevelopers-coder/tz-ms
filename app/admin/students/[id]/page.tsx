@@ -20,7 +20,7 @@ import { ADMISSION_MANAGERS, requirePortal } from "@/lib/permissions";
 import { getStudent } from "@/lib/students/service";
 import { linkParentAction, parentLoginAction, unlinkParentAction, updateParentAction, updateParentLinkAction, updateStudentAction } from "../actions";
 
-export const metadata = { title: "Student · STEMHub" };
+export const metadata = { title: "Student · StemHub" };
 
 export default async function StudentPage({ params, searchParams }: PageProps<"/admin/students/[id]">) {
   const user = await requirePortal("admin");

@@ -9,7 +9,7 @@ import { canManageCatalogue, listCourses } from "@/lib/courses/service";
 import { canAccessAny, requirePortal } from "@/lib/permissions";
 import { createCourseAction } from "./actions";
 
-export const metadata = { title: "Courses & pricing · STEMHub" };
+export const metadata = { title: "Courses & pricing · StemHub" };
 
 export default async function CoursesPage() {
   const user = await requirePortal("admin");

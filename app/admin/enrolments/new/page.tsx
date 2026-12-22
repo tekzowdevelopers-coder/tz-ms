@@ -12,7 +12,7 @@ import { assertBranchAccess, canAccessAny, requirePortal } from "@/lib/permissio
 import { getStudent, listStudents } from "@/lib/students/service";
 import { createEnrolmentAction } from "../actions";
 
-export const metadata = { title: "New enrolment · STEMHub" };
+export const metadata = { title: "New enrolment · StemHub" };
 
 export default async function NewEnrolmentPage({ searchParams }: PageProps<"/admin/enrolments/new">) {
   const user = await requirePortal("admin");

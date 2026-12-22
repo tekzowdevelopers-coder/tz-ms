@@ -9,7 +9,7 @@ import { branchOptions } from "@/lib/options";
 import { canAccessAny, requirePortal } from "@/lib/permissions";
 import { REPORT_ROLES, financeReport } from "@/lib/reports/service";
 
-export const metadata = { title: "Reports · STEMHub" };
+export const metadata = { title: "Reports · StemHub" };
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const shift = (iso: string, months: number) => {

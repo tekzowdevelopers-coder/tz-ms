@@ -6,7 +6,7 @@ import { todayIst } from "@/lib/dates";
 import { branchOptions } from "@/lib/options";
 import { canAccessAny, requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "Timetable · STEMHub" };
+export const metadata = { title: "Timetable · StemHub" };
 
 export default async function TimetablePage({ searchParams }: PageProps<"/admin/timetable">) {
   const user = await requirePortal("admin");

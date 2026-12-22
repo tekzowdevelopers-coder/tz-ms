@@ -14,7 +14,7 @@ import { branchOptions } from "@/lib/options";
 import { canAccessAny, requirePortal } from "@/lib/permissions";
 import { createCategoryAction, createExpenseAction, decideExpenseAction, toggleCategoryAction } from "./actions";
 
-export const metadata = { title: "Expenses · STEMHub" };
+export const metadata = { title: "Expenses · StemHub" };
 
 const STATUS = {
   PENDING: ["bg-amber-50 text-amber-700", "Pending approval"],

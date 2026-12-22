@@ -13,7 +13,7 @@ import { branchOptions } from "@/lib/options";
 import { canAccessAny, requirePortal } from "@/lib/permissions";
 import { billingMessages } from "@/lib/whatsapp";
 
-export const metadata = { title: "Fees & payments · STEMHub" };
+export const metadata = { title: "Fees & payments · StemHub" };
 
 const TABS = [
   { id: "overdue", label: "Overdue" },

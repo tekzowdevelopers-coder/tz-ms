@@ -4,7 +4,7 @@ import { EmptyState, ProgressBar } from "@/components/ui/stat-card";
 import { instructorStudents } from "@/lib/academics/service";
 import { requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "Student progress · STEMHub" };
+export const metadata = { title: "Student progress · StemHub" };
 
 export default async function InstructorStudentsPage() {
   const user = await requirePortal("instructor");

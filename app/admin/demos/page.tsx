@@ -10,7 +10,7 @@ import { listDemos } from "@/lib/leads/service";
 import { branchOptions } from "@/lib/options";
 import { ADMISSION_MANAGERS, canAccessAny, requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "Demo classes · STEMHub" };
+export const metadata = { title: "Demo classes · StemHub" };
 
 const VIEWS = [
   { id: "upcoming", label: "Upcoming" },

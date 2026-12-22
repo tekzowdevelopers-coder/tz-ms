@@ -1,4 +1,5 @@
 import type { AppRole } from "@prisma/client";
+import { Lock } from "lucide-react";
 import { ActionForm, SubmitButton } from "@/components/forms/action-form";
 import { Field, Select } from "@/components/forms/field";
 import { NoAccess, firstParam } from "@/components/shared/no-access";
@@ -8,9 +9,10 @@ import { formatDateTime } from "@/lib/dates";
 import { branchOptions } from "@/lib/options";
 import { canAccessAny, requirePortal } from "@/lib/permissions";
 import { ROLE_LABELS, grantableRoles, listStaff } from "@/lib/staff/service";
-import { addRoleAction, createStaffAction, removeRoleAction, resetPasswordAction, setActiveAction, updateStaffAction } from "./actions";
+import { REMARK_CATEGORIES, remarksByInstructor, type RemarkCategory } from "@/lib/staff/remarks";
+import { addRemarkAction, addRoleAction, createStaffAction, deleteRemarkAction, removeRoleAction, resetPasswordAction, setActiveAction, updateStaffAction } from "./actions";
 
-export const metadata = { title: "Staff & logins · STEMHub" };
+export const metadata = { title: "Staff & logins · StemHub" };
 
 const ROLE_TONE: Record<AppRole, string> = {
   SUPER_ADMIN: "bg-navy text-white",
@@ -29,6 +31,8 @@ export default async function StaffPage({ searchParams }: PageProps<"/admin/staf
   const q = firstParam(sp.q)?.trim() || undefined;
   const staff = await listStaff(user, { branchId, q });
   const roles = grantableRoles(user).map((r) => ({ id: r, label: ROLE_LABELS[r] }));
+  const remarks = await remarksByInstructor(user, staff.flatMap((s) => (s.instructor && s.id !== user.id ? [s.instructor.id] : [])));
+  const categories = Object.entries(REMARK_CATEGORIES).map(([id, c]) => ({ id, label: c.label }));
 
   return (
     <>
@@ -75,6 +79,15 @@ export default async function StaffPage({ searchParams }: PageProps<"/admin/staf
                   <p className="mt-1 pl-13 text-xs text-slate-400">
                     {s.instructor ? `Instructor ${s.instructor.employeeCode} · ` : ""}Last sign-in {s.lastLoginAt ? formatDateTime(s.lastLoginAt) : "never"}
                   </p>
+                  {!self && s.instructor && (
+                    <TrainerRemarks
+                      instructorId={s.instructor.id}
+                      remarks={remarks.get(s.instructor.id) ?? []}
+                      categories={categories}
+                      currentUserId={user.id}
+                      isSuperAdmin={user.isSuperAdmin}
+                    />
+                  )}
                   {!self && (
                     <details className="mt-2 pl-13">
                       <summary className="cursor-pointer text-xs font-medium text-cyan-dark">Manage</summary>
@@ -142,5 +155,55 @@ export default async function StaffPage({ searchParams }: PageProps<"/admin/staf
         </aside>
       </div>
     </>
+  );
+}
+
+type Remark = { id: string; category: string; remark: string; createdAt: Date; authorId: string; author: { fullName: string } };
+
+/** Admin-only notes about a trainer. The instructor and parent portals never load these. */
+function TrainerRemarks({ instructorId, remarks, categories, currentUserId, isSuperAdmin }: {
+  instructorId: string;
+  remarks: Remark[];
+  categories: { id: string; label: string }[];
+  currentUserId: string;
+  isSuperAdmin: boolean;
+}) {
+  const concerns = remarks.filter((r) => r.category === "CONCERN").length;
+  return (
+    <details className="mt-2 pl-13">
+      <summary className="cursor-pointer text-xs font-medium text-cyan-dark">
+        Trainer remarks{remarks.length > 0 && ` · ${remarks.length}`}
+        {concerns > 0 && <span className="ml-2 rounded-full bg-rose-50 px-2 py-0.5 text-rose-700">{concerns} concern{concerns > 1 ? "s" : ""}</span>}
+        <span className="ml-2 inline-flex items-center gap-1 text-slate-400"><Lock size={11} /> admins only</span>
+      </summary>
+      <div className="mt-3 space-y-3 rounded-xl border border-slate-100 bg-slate-50/60 p-4">
+        {remarks.length === 0 && <p className="text-xs text-slate-500">No remarks yet.</p>}
+        <ul className="space-y-2">
+          {remarks.map((r) => (
+            <li key={r.id} className="rounded-lg border border-slate-100 bg-white p-3">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className={`rounded-full px-2 py-0.5 font-medium ${REMARK_CATEGORIES[r.category as RemarkCategory]?.tone ?? "bg-slate-100 text-slate-700"}`}>
+                  {REMARK_CATEGORIES[r.category as RemarkCategory]?.label ?? r.category}
+                </span>
+                <span className="text-slate-500">{r.author.fullName} · {formatDateTime(r.createdAt)}</span>
+                {(isSuperAdmin || r.authorId === currentUserId) && (
+                  <ActionForm action={deleteRemarkAction.bind(null, r.id)} className="ml-auto">
+                    <SubmitButton variant="danger" pendingText="…" className="px-2! py-0.5! text-xs">Delete</SubmitButton>
+                  </ActionForm>
+                )}
+              </div>
+              <p className="mt-1.5 text-sm whitespace-pre-line text-slate-700">{r.remark}</p>
+            </li>
+          ))}
+        </ul>
+        <ActionForm action={addRemarkAction.bind(null, instructorId)} className="space-y-2">
+          <div className="grid gap-2 sm:grid-cols-[12rem_1fr]">
+            <Select name="category" options={categories} defaultValue="GENERAL" required />
+            <textarea name="remark" required maxLength={2000} rows={2} placeholder="Add a remark about this trainer (not visible to them)" className="input" />
+          </div>
+          <SubmitButton variant="secondary">Add remark</SubmitButton>
+        </ActionForm>
+      </div>
+    </details>
   );
 }

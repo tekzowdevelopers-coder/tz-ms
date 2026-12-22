@@ -12,7 +12,7 @@ import { formatInr } from "@/lib/money";
 import { ADMISSION_MANAGERS, branchWhere, canAccessAny, requirePortal } from "@/lib/permissions";
 import { financeReport } from "@/lib/reports/service";
 
-export const metadata = { title: "Dashboard · STEMHub" };
+export const metadata = { title: "Dashboard · StemHub" };
 
 const greeting = () => {
   const h = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Kolkata" }).format(new Date()));

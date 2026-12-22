@@ -21,7 +21,7 @@ import { requirePortal } from "@/lib/permissions";
 import { messages } from "@/lib/whatsapp";
 import { addActivityAction, changeStatusAction, demoOutcomeAction, scheduleDemoAction } from "../actions";
 
-export const metadata = { title: "Enquiry · STEMHub" };
+export const metadata = { title: "Enquiry · StemHub" };
 
 export default async function EnquiryPage({ params }: PageProps<"/admin/enquiries/[id]">) {
   const user = await requirePortal("admin");

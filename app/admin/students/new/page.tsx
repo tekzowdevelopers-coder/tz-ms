@@ -6,7 +6,7 @@ import { branchOptions, gradeGroupOptions } from "@/lib/options";
 import { ADMISSION_MANAGERS, requirePortal } from "@/lib/permissions";
 import { createStudentAction } from "../actions";
 
-export const metadata = { title: "New student · STEMHub" };
+export const metadata = { title: "New student · StemHub" };
 
 export default async function NewStudentPage() {
   const user = await requirePortal("admin");

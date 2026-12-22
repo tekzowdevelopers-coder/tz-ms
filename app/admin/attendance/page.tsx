@@ -7,7 +7,7 @@ import { todayIst } from "@/lib/dates";
 import { branchOptions } from "@/lib/options";
 import { canAccessAny, requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "Attendance · STEMHub" };
+export const metadata = { title: "Attendance · StemHub" };
 
 export default async function AttendancePage({ searchParams }: PageProps<"/admin/attendance">) {
   const user = await requirePortal("admin");

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { formToObject, runAction, type FormState } from "@/lib/actions";
 import { requireUser } from "@/lib/permissions";
 import { addRole, createStaff, removeRole, resetPassword, setActive, updateStaffProfile } from "@/lib/staff/service";
+import { addInstructorRemark, deleteInstructorRemark } from "@/lib/staff/remarks";
 
 async function staffAction(fn: () => Promise<FormState | void>): Promise<FormState> {
   const state = await runAction(fn);
@@ -56,5 +57,21 @@ export async function updateStaffAction(userId: string, _s: FormState, fd: FormD
   return staffAction(async () => {
     await updateStaffProfile(user, userId, formToObject(fd));
     return { ok: true, message: "Saved" };
+  });
+}
+
+export async function addRemarkAction(instructorId: string, _s: FormState, fd: FormData) {
+  const user = await requireUser();
+  return staffAction(async () => {
+    await addInstructorRemark(user, instructorId, formToObject(fd));
+    return { ok: true, message: "Remark saved — visible to admins only" };
+  });
+}
+
+export async function deleteRemarkAction(remarkId: string): Promise<FormState> {
+  const user = await requireUser();
+  return staffAction(async () => {
+    await deleteInstructorRemark(user, remarkId);
+    return { ok: true, message: "Remark deleted" };
   });
 }

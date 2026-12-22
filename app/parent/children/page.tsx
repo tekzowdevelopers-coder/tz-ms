@@ -4,7 +4,7 @@ import { EmptyState, ProgressBar } from "@/components/ui/stat-card";
 import { myChildren } from "@/lib/parent/service";
 import { requirePortal } from "@/lib/permissions";
 
-export const metadata = { title: "My children · STEMHub" };
+export const metadata = { title: "My children · StemHub" };
 
 export default async function ChildrenPage() {
   const user = await requirePortal("parent");

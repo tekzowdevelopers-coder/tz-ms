@@ -1,12 +1,32 @@
 @import "tailwindcss";
 
-/* STEMHub design system */
+/* Tekzow StemHub design system (colours from the logo) */
 @theme {
   --color-navy: #111e46;
   --color-navy-light: #1c2b5e;
-  --color-cyan: #1ac7fb;
-  --color-cyan-dark: #0fa8d6;
+  --color-cyan: #2fc1f1;
+  --color-cyan-dark: #1a9fd0;
+  --color-brand-blue: #4472c4;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), var(--font-inter), ui-sans-serif, sans-serif;
+}
+
+@utility text-brand-gradient {
+  background-image: linear-gradient(90deg, var(--color-cyan), var(--color-brand-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(90deg, var(--color-cyan), var(--color-brand-blue));
+}
+
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-display);
+  }
 }
 
 @layer components {

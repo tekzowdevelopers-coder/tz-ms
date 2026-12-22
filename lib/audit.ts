@@ -28,7 +28,7 @@ export const AUDIT_PAGE_SIZE = 50;
 export function auditEntityHref(entityType: string, entityId: string) {
   const map: Record<string, string> = {
     student: `/admin/students/${entityId}`, lead: `/admin/enquiries/${entityId}`, enrolment: `/admin/enrolments/${entityId}`,
-    batch: `/admin/batches/${entityId}`, class_session: `/admin/sessions/${entityId}`, course: `/admin/courses/${entityId}`,
+    batch: `/admin/batches/${entityId}`, class_session: `/admin/sessions/${entityId}`, course: `/admin/courses/${entityId}`, instructor_remark: "/admin/staff",
   };
   return map[entityType];
 }

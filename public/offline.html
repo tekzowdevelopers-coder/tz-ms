@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111e46" />
+    <title>Offline · Tekzow StemHub</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+        background: #f8fafc; color: #111e46; padding: 24px;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      .card {
+        max-width: 380px; width: 100%; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
+        padding: 32px 28px; text-align: center; box-shadow: 0 10px 30px -12px rgba(17, 30, 70, 0.18);
+      }
+      img { width: 96px; height: auto; }
+      h1 { font-size: 20px; margin: 18px 0 6px; }
+      p { color: #64748b; font-size: 14px; line-height: 1.5; margin: 0 0 22px; }
+      button {
+        border: 0; border-radius: 10px; padding: 10px 20px; font-weight: 600; font-size: 14px; cursor: pointer;
+        background: linear-gradient(90deg, #2fc1f1, #4472c4); color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img src="/brand/mark.png" alt="Tekzow StemHub" />
+      <h1>You're offline</h1>
+      <p>Tekzow StemHub needs an internet connection to show students, classes and fees. Check your connection and try again.</p>
+      <button type="button" onclick="location.reload()">Try again</button>
+    </main>
+    <script>
+      window.addEventListener("online", () => location.reload());
+    </script>
+  </body>
+</html>
